@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint workflow script and info.plist
+        run: make lint
+      - name: Run unit tests
+        run: make test

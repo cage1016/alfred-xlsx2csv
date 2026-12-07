@@ -123,6 +123,32 @@
 				<false/>
 			</dict>
 		</array>
+		<key>6FF57FBD-470F-4C8C-93CD-4FB5918A819C</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ECB5275B-263D-4678-9344-44E90A98B8BD</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>8B725920-50E9-4BCA-AF7E-6619B8586CFE</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ECB5275B-263D-4678-9344-44E90A98B8BD</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>9D541CCC-6DE3-4537-91EE-07ADD3383EED</key>
 		<array>
 			<dict>
@@ -162,6 +188,19 @@
 				<false/>
 			</dict>
 		</array>
+		<key>ECB5275B-263D-4678-9344-44E90A98B8BD</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6510F10D-8F22-4303-AA95-7BD6F2971A30</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 	</dict>
 	<key>createdby</key>
 	<string>KAI CHU CHUNG</string>
@@ -185,7 +224,7 @@
 				<key>text</key>
 				<string>{var:error}</string>
 				<key>title</key>
-				<string>Excel to CSV</string>
+				<string>Excel ↔ CSV</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.output.notification</string>
@@ -232,9 +271,9 @@
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<false/>
+				<true/>
 				<key>alfredfiltersresultsmatchmode</key>
-				<integer>0</integer>
+				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
 				<true/>
 				<key>argumenttrimmode</key>
@@ -254,7 +293,7 @@
 				<key>runningsubtext</key>
 				<string>loading...</string>
 				<key>script</key>
-				<string>./exe listSheet -f "${file}"</string>
+				<string>/usr/bin/python3 ./xlsx2csv.py list-sheets -f "${file}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -303,11 +342,11 @@
 				<key>escaping</key>
 				<integer>0</integer>
 				<key>script</key>
-				<string>./exe convert -i ${index} -- "$1"</string>
+				<string>/usr/bin/python3 ./xlsx2csv.py convert -i "${index}" -- "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
-				<string>slice_multi.py</string>
+				<string></string>
 				<key>type</key>
 				<integer>0</integer>
 			</dict>
@@ -433,7 +472,7 @@
 				<key>text</key>
 				<string>Save {var:csvfile} success</string>
 				<key>title</key>
-				<string>Excel to CSV</string>
+				<string>Excel ↔ CSV</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.output.notification</string>
@@ -542,43 +581,155 @@
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>acceptsmulti</key>
+				<integer>0</integer>
+				<key>filetypes</key>
+				<array>
+					<string>public.comma-separated-values-text</string>
+				</array>
+				<key>name</key>
+				<string>Convert CSV to Excel</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.action</string>
+			<key>uid</key>
+			<string>8B725920-50E9-4BCA-AF7E-6619B8586CFE</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>/usr/bin/python3 ./xlsx2csv.py csv2xlsx -- "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>ECB5275B-263D-4678-9344-44E90A98B8BD</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>anchorfields</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>daterange</key>
+				<integer>0</integer>
+				<key>fields</key>
+				<array>
+					<dict>
+						<key>field</key>
+						<string>kMDItemDisplayName</string>
+						<key>not</key>
+						<false/>
+						<key>split</key>
+						<true/>
+						<key>value</key>
+						<string>{query}</string>
+						<key>words</key>
+						<true/>
+					</dict>
+					<dict>
+						<key>field</key>
+						<string>kMDItemAlternateNames</string>
+						<key>not</key>
+						<false/>
+						<key>split</key>
+						<true/>
+						<key>value</key>
+						<string>{query}</string>
+						<key>words</key>
+						<true/>
+					</dict>
+					<dict>
+						<key>field</key>
+						<string>kMDItemFinderComment</string>
+						<key>not</key>
+						<false/>
+						<key>split</key>
+						<true/>
+						<key>value</key>
+						<string>{query}</string>
+						<key>words</key>
+						<true/>
+					</dict>
+				</array>
+				<key>includesystem</key>
+				<false/>
+				<key>keyword</key>
+				<string>xlsx2csv</string>
+				<key>limit</key>
+				<integer>0</integer>
+				<key>runningsubtext</key>
+				<string></string>
+				<key>scopes</key>
+				<array/>
+				<key>sortmode</key>
+				<integer>0</integer>
+				<key>subtext</key>
+				<string>Find CSV and convert to Excel</string>
+				<key>title</key>
+				<string>Find CSV and convert to Excel</string>
+				<key>types</key>
+				<array>
+					<string>public.comma-separated-values-text</string>
+				</array>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.filefilter</string>
+			<key>uid</key>
+			<string>6FF57FBD-470F-4C8C-93CD-4FB5918A819C</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string># alfred-xlsx2csv
 
-Convert Excel file to CSV file
+Bidirectional Excel (.xlsx) &lt;-&gt; CSV converter for Alfred, powered by `gridcraft-cli`.
 
-Search Excel file via `xlsx2csv` keyword
+## Prerequisites
+
+- Alfred 5 or Alfred 6
+- macOS built-in `/usr/bin/python3`
+- [`gridcraft-cli`](https://github.com/storytold/gridcraft/releases) installed in `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, or `~/.cargo/bin` (or set **GridCraft CLI Path** in Workflow Configuration).
+
+## Usage
+
+Search Excel or CSV files via `xlsx2csv` keyword
 ![](1.png)
 
-
-Choose sheet if more than one sheet in Excel file
+Choose a sheet when an Excel workbook has multiple sheets (supports Quick Look with `⇧` and filtering by sheet name)
 ![](2.png)
 
-Search File action via `csv` keyword
+Search File Action via `csv` / `excel` keyword
 ![](3.png)
 
-## Features
+## Configuration
 
-- Convert Excel file to CSV file
-  - Convert directly if only one sheet in Excel file
-  - Choose sheet if more than one sheet in Excel file
-- Alfred
-  - File Action
-  - File Filter
-
-## Prerequisite
-- Alfred 5
-
-
-## Change Log
-
-### 0.1.1
-- Add Quicklook support when choose Excel Sheet
-- Update screenshot and README
-
-### 0.1.0
-- Initial release
+- **Delimiter**: `,` (default), `;`, or `tab` / `\t`
+- **GridCraft CLI Path**: optional custom path to `gridcraft-cli`
 
 https://github.com/cage1016/alfred-xlsx2csv</string>
 	<key>uidata</key>
@@ -588,97 +739,120 @@ https://github.com/cage1016/alfred-xlsx2csv</string>
 			<key>colorindex</key>
 			<integer>1</integer>
 			<key>xpos</key>
-			<real>790</real>
+			<real>790.0</real>
 			<key>ypos</key>
-			<real>85</real>
+			<real>85.0</real>
 		</dict>
 		<key>59BCD62D-D4A5-4A15-9CD7-84861F9634A0</key>
 		<dict>
 			<key>note</key>
 			<string>Convert Excel to CSV</string>
 			<key>xpos</key>
-			<real>325</real>
+			<real>325.0</real>
 			<key>ypos</key>
-			<real>305</real>
+			<real>305.0</real>
 		</dict>
 		<key>60073521-1C90-43EE-B1BC-1463EF9D65B9</key>
 		<dict>
 			<key>xpos</key>
-			<real>30</real>
+			<real>30.0</real>
 			<key>ypos</key>
-			<real>165</real>
+			<real>165.0</real>
 		</dict>
 		<key>60C45227-741E-4EE7-B7F4-0DB95FFCDE69</key>
 		<dict>
 			<key>xpos</key>
-			<real>985</real>
+			<real>985.0</real>
 			<key>ypos</key>
-			<real>285</real>
+			<real>285.0</real>
 		</dict>
 		<key>6226B067-29AD-46C8-B020-6D205C52A0D4</key>
 		<dict>
 			<key>xpos</key>
-			<real>620</real>
+			<real>620.0</real>
 			<key>ypos</key>
-			<real>340</real>
+			<real>340.0</real>
 		</dict>
 		<key>6510F10D-8F22-4303-AA95-7BD6F2971A30</key>
 		<dict>
 			<key>xpos</key>
-			<real>495</real>
+			<real>495.0</real>
 			<key>ypos</key>
-			<real>325</real>
+			<real>325.0</real>
 		</dict>
 		<key>6A7A99F6-8294-43B5-A3D8-5E967A9C12F8</key>
 		<dict>
 			<key>xpos</key>
-			<real>795</real>
+			<real>795.0</real>
 			<key>ypos</key>
-			<real>425</real>
+			<real>425.0</real>
 		</dict>
 		<key>6A897951-C4E6-4E1A-B7D5-7FB1005B6849</key>
 		<dict>
 			<key>note</key>
 			<string>List Sheet Name</string>
 			<key>xpos</key>
-			<real>790</real>
+			<real>790.0</real>
 			<key>ypos</key>
-			<real>255</real>
+			<real>255.0</real>
 		</dict>
 		<key>6C558655-2605-45F2-B43F-7A0C2013BE89</key>
 		<dict>
 			<key>xpos</key>
-			<real>30</real>
+			<real>30.0</real>
 			<key>ypos</key>
-			<real>440</real>
+			<real>440.0</real>
+		</dict>
+		<key>6FF57FBD-470F-4C8C-93CD-4FB5918A819C</key>
+		<dict>
+			<key>xpos</key>
+			<real>30.0</real>
+			<key>ypos</key>
+			<real>750.0</real>
+		</dict>
+		<key>8B725920-50E9-4BCA-AF7E-6619B8586CFE</key>
+		<dict>
+			<key>xpos</key>
+			<real>30.0</real>
+			<key>ypos</key>
+			<real>615.0</real>
 		</dict>
 		<key>9D541CCC-6DE3-4537-91EE-07ADD3383EED</key>
 		<dict>
 			<key>xpos</key>
-			<real>190</real>
+			<real>190.0</real>
 			<key>ypos</key>
-			<real>335</real>
+			<real>335.0</real>
 		</dict>
 		<key>A5073D1D-5C12-4428-9BAF-C908DF04590F</key>
 		<dict>
 			<key>xpos</key>
-			<real>190</real>
+			<real>190.0</real>
 			<key>ypos</key>
-			<real>470</real>
+			<real>470.0</real>
 		</dict>
 		<key>BECF30B6-E079-4675-9B79-0AFA800E6A50</key>
 		<dict>
 			<key>xpos</key>
-			<real>30</real>
+			<real>30.0</real>
 			<key>ypos</key>
-			<real>305</real>
+			<real>305.0</real>
 		</dict>
 		<key>BF3374E8-EB72-4ABE-A64E-520C1D3E818D</key>
 		<dict>
 			<key>xpos</key>
-			<real>1095</real>
+			<real>1095.0</real>
 			<key>ypos</key>
-			<real>255</real>
+			<real>255.0</real>
+		</dict>
+		<key>ECB5275B-263D-4678-9344-44E90A98B8BD</key>
+		<dict>
+			<key>note</key>
+			<string>Convert CSV to Excel</string>
+			<key>xpos</key>
+			<real>325.0</real>
+			<key>ypos</key>
+			<real>670.0</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -689,14 +863,14 @@ https://github.com/cage1016/alfred-xlsx2csv</string>
 				<key>default</key>
 				<string>,</string>
 				<key>placeholder</key>
-				<string></string>
+				<string>, or ; or tab</string>
 				<key>required</key>
 				<false/>
 				<key>trim</key>
-				<true/>
+				<false/>
 			</dict>
 			<key>description</key>
-			<string>Delimiter to use between fields</string>
+			<string>Delimiter between fields. Supports , (comma), ; (semicolon), or tab / \t.</string>
 			<key>label</key>
 			<string>Delimiter</string>
 			<key>type</key>
@@ -704,9 +878,30 @@ https://github.com/cage1016/alfred-xlsx2csv</string>
 			<key>variable</key>
 			<string>DELIMITER</string>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>~/.local/bin/gridcraft-cli</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Optional path to gridcraft-cli binary. Leave empty for auto-detection (~/.local/bin, /opt/homebrew/bin, /usr/local/bin, ~/.cargo/bin).</string>
+			<key>label</key>
+			<string>GridCraft CLI Path</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>GRIDCRAFT_CLI</string>
+		</dict>
 	</array>
 	<key>version</key>
-	<string>0.1.1</string>
+	<string>0.0.0-dev</string>
 	<key>webaddress</key>
 	<string>https://github.com/cage1016/alfred-xlsx2csv</string>
 </dict>
