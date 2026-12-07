@@ -17,9 +17,11 @@ import xlsx2csv  # noqa: E402
 
 class DelimiterParsingTests(unittest.TestCase):
     def test_defaults_and_aliases(self) -> None:
-        self.assertEqual(xlsx2csv.parse_delimiter(None), ",")
-        self.assertEqual(xlsx2csv.parse_delimiter(""), ",")
-        self.assertEqual(xlsx2csv.parse_delimiter("   "), ",")
+        self.assertEqual(xlsx2csv.parse_delimiter(None), "auto")
+        self.assertEqual(xlsx2csv.parse_delimiter(""), "auto")
+        self.assertEqual(xlsx2csv.parse_delimiter("   "), "auto")
+        self.assertEqual(xlsx2csv.parse_delimiter("auto"), "auto")
+        self.assertEqual(xlsx2csv.parse_delimiter("AUTO"), "auto")
         self.assertEqual(xlsx2csv.parse_delimiter(","), ",")
         self.assertEqual(xlsx2csv.parse_delimiter(";"), ";")
         self.assertEqual(xlsx2csv.parse_delimiter("semicolon"), ";")
@@ -27,6 +29,31 @@ class DelimiterParsingTests(unittest.TestCase):
         self.assertEqual(xlsx2csv.parse_delimiter("\\t"), "\t")
         self.assertEqual(xlsx2csv.parse_delimiter("tab"), "\t")
         self.assertEqual(xlsx2csv.parse_delimiter("TAB"), "\t")
+
+    def test_auto_detect_csv_delimiters(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_path = pathlib.Path(td)
+            f_comma = td_path / "a.csv"
+            f_comma.write_text("姓名,城市,備註\n張三,台北,\"a,b\"\n", encoding="utf-8")
+            self.assertEqual(xlsx2csv.detect_csv_delimiter(f_comma), ",")
+
+            f_semi = td_path / "b.csv"
+            f_semi.write_text("\ufeff姓名;城市;備註\n李四;高雄;\"x;y\"\n", encoding="utf-8")
+            self.assertEqual(xlsx2csv.detect_csv_delimiter(f_semi), ";")
+
+            f_tab = td_path / "c.csv"
+            f_tab.write_text("姓名\t城市\t備註\n王五\t台中\t測試\n", encoding="utf-8")
+            self.assertEqual(xlsx2csv.detect_csv_delimiter(f_tab), "\t")
+
+            f_single = td_path / "single.csv"
+            f_single.write_text("單欄\n值1\n", encoding="utf-8")
+            self.assertEqual(xlsx2csv.detect_csv_delimiter(f_single), ",")
+
+    def test_custom_delimiter_env(self) -> None:
+        with mock.patch.dict(os.environ, {"DELIMITER": "custom", "CUSTOM_DELIMITER": "|"}, clear=False):
+            self.assertEqual(xlsx2csv.get_delimiter(), "|")
+        with mock.patch.dict(os.environ, {"DELIMITER": "custom", "CUSTOM_DELIMITER": ""}, clear=False):
+            self.assertEqual(xlsx2csv.get_delimiter(), ",")
 
 
 class MissingCliTests(unittest.TestCase):
@@ -117,6 +144,29 @@ class IntegrationTests(unittest.TestCase):
                     self.assertNotIn("\ufeff", text)
                     self.assertIn(sample_rows[1][0], text)
                     self.assertIn(sample_rows[1][1], text)
+
+    def test_auto_delimiter_csv2xlsx_semicolon_and_tab(self) -> None:
+        for delim_char, expected_text in [(";", "高雄;左營"), ("\t", "台中\t西屯")]:
+            with self.subTest(auto_delim=repr(delim_char)):
+                with tempfile.TemporaryDirectory() as td:
+                    td_path = pathlib.Path(td)
+                    src_csv = td_path / "auto_test.csv"
+                    src_csv.write_bytes(
+                        f'\ufeff姓名{delim_char}地址\n測試{delim_char}"{expected_text}"\n'.encode("utf-8")
+                    )
+                    res1 = self.run_wrapper(["csv2xlsx", "--", str(src_csv)], {"DELIMITER": "auto"})
+                    vars1 = res1["alfredworkflow"]["variables"]
+                    self.assertNotIn("error", vars1)
+                    out_xlsx = pathlib.Path(vars1["csvfile"])
+                    self.assertTrue(out_xlsx.is_file())
+
+                    # Convert back with auto (exports comma CSV) and confirm 2 columns preserved
+                    copy_xlsx = td_path / "verify.xlsx"
+                    copy_xlsx.write_bytes(out_xlsx.read_bytes())
+                    res2 = self.run_wrapper(["convert", "-i", "-1", "--", str(copy_xlsx)], {"DELIMITER": "auto"})
+                    out_csv = pathlib.Path(res2["alfredworkflow"]["variables"]["csvfile"])
+                    text = out_csv.read_text(encoding="utf-8")
+                    self.assertIn(f'測試,"{expected_text}"' if "," in expected_text else f"測試,{expected_text}", text)
 
     def test_empty_and_nonexistent_file(self) -> None:
         res_empty = self.run_wrapper(["convert"])

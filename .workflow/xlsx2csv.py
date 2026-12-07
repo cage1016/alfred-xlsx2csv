@@ -62,13 +62,15 @@ def resolve_gridcraft_cli() -> str | None:
 
 def parse_delimiter(raw: str | None) -> str:
     if raw is None:
-        return ","
+        return "auto"
     if raw == "\t":
         return "\t"
     trimmed = raw.strip()
     if not trimmed:
-        return ","
+        return "auto"
     lower = trimmed.lower()
+    if lower == "auto":
+        return "auto"
     if lower in {"\\t", "tab", "tsv"}:
         return "\t"
     if lower in {"comma", ","}:
@@ -81,7 +83,40 @@ def parse_delimiter(raw: str | None) -> str:
 def get_delimiter(override: str | None = None) -> str:
     if override is not None:
         return parse_delimiter(override)
-    return parse_delimiter(os.environ.get("DELIMITER", ","))
+    raw = os.environ.get("DELIMITER", "auto")
+    if raw.strip().lower() == "custom":
+        custom = os.environ.get("CUSTOM_DELIMITER", "")
+        parsed = parse_delimiter(custom)
+        return "," if parsed == "auto" else parsed
+    return parse_delimiter(raw)
+
+
+def detect_csv_delimiter(src: pathlib.Path) -> str:
+    if src.suffix.lower() == ".tsv":
+        return "\t"
+    try:
+        with src.open("r", encoding="utf-8-sig", newline="") as fin:
+            sample = fin.read(8192)
+    except (OSError, UnicodeDecodeError):
+        return ","
+
+    if not sample.strip():
+        return ","
+
+    try:
+        dialect = csv.Sniffer().sniff(sample, delimiters=",\t;")
+        if dialect.delimiter in {",", "\t", ";"}:
+            return dialect.delimiter
+    except csv.Error:
+        pass
+
+    # Fallback: count candidates in the first non-empty line
+    for line in sample.splitlines():
+        if line.strip():
+            counts = {d: line.count(d) for d in (",", "\t", ";")}
+            best = max(counts, key=lambda d: counts[d])
+            return best if counts[best] > 0 else ","
+    return ","
 
 
 def run_gridcraft(cli_path: str, args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -164,7 +199,8 @@ def cmd_convert(args: argparse.Namespace) -> int:
         return 0
 
     sheet_name = str(sheets[sheet_index].get("name", ""))
-    delimiter = get_delimiter(args.delimiter)
+    raw_delimiter = get_delimiter(args.delimiter)
+    delimiter = "," if raw_delimiter == "auto" else raw_delimiter
     out_csv = src.with_suffix(".csv")
 
     if delimiter == ",":
@@ -293,7 +329,8 @@ def cmd_csv2xlsx(args: argparse.Namespace) -> int:
         emit_error(missing_cli_message())
         return 0
 
-    delimiter = get_delimiter(args.delimiter)
+    raw_delimiter = get_delimiter(args.delimiter)
+    delimiter = detect_csv_delimiter(src) if raw_delimiter == "auto" else raw_delimiter
     out_xlsx = src.with_suffix(".xlsx")
 
     if delimiter == ",":

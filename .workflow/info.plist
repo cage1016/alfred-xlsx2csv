@@ -728,7 +728,8 @@ Search File Action via `csv` / `excel` keyword
 
 ## Configuration
 
-- **Delimiter**: `,` (default), `;`, or `tab` / `\t`
+- **Delimiter**: `Auto` (default: auto-detects `,` / `;` / Tab on CSV → Excel; exports `,` on Excel → CSV), `Comma (,)`, `Semicolon (;)`, `Tab (\t)`, or `Custom`
+- **Custom Delimiter**: used only when **Delimiter** is set to `Custom` (e.g., `|`)
 - **GridCraft CLI Path**: optional custom path to `gridcraft-cli`
 
 https://github.com/cage1016/alfred-xlsx2csv</string>
@@ -739,120 +740,120 @@ https://github.com/cage1016/alfred-xlsx2csv</string>
 			<key>colorindex</key>
 			<integer>1</integer>
 			<key>xpos</key>
-			<real>790.0</real>
+			<real>790</real>
 			<key>ypos</key>
-			<real>85.0</real>
+			<real>85</real>
 		</dict>
 		<key>59BCD62D-D4A5-4A15-9CD7-84861F9634A0</key>
 		<dict>
 			<key>note</key>
 			<string>Convert Excel to CSV</string>
 			<key>xpos</key>
-			<real>325.0</real>
+			<real>325</real>
 			<key>ypos</key>
-			<real>305.0</real>
+			<real>305</real>
 		</dict>
 		<key>60073521-1C90-43EE-B1BC-1463EF9D65B9</key>
 		<dict>
 			<key>xpos</key>
-			<real>30.0</real>
+			<real>30</real>
 			<key>ypos</key>
-			<real>165.0</real>
+			<real>165</real>
 		</dict>
 		<key>60C45227-741E-4EE7-B7F4-0DB95FFCDE69</key>
 		<dict>
 			<key>xpos</key>
-			<real>985.0</real>
+			<real>985</real>
 			<key>ypos</key>
-			<real>285.0</real>
+			<real>285</real>
 		</dict>
 		<key>6226B067-29AD-46C8-B020-6D205C52A0D4</key>
 		<dict>
 			<key>xpos</key>
-			<real>620.0</real>
+			<real>620</real>
 			<key>ypos</key>
-			<real>340.0</real>
+			<real>340</real>
 		</dict>
 		<key>6510F10D-8F22-4303-AA95-7BD6F2971A30</key>
 		<dict>
 			<key>xpos</key>
-			<real>495.0</real>
+			<real>495</real>
 			<key>ypos</key>
-			<real>325.0</real>
+			<real>325</real>
 		</dict>
 		<key>6A7A99F6-8294-43B5-A3D8-5E967A9C12F8</key>
 		<dict>
 			<key>xpos</key>
-			<real>795.0</real>
+			<real>795</real>
 			<key>ypos</key>
-			<real>425.0</real>
+			<real>425</real>
 		</dict>
 		<key>6A897951-C4E6-4E1A-B7D5-7FB1005B6849</key>
 		<dict>
 			<key>note</key>
 			<string>List Sheet Name</string>
 			<key>xpos</key>
-			<real>790.0</real>
+			<real>790</real>
 			<key>ypos</key>
-			<real>255.0</real>
+			<real>255</real>
 		</dict>
 		<key>6C558655-2605-45F2-B43F-7A0C2013BE89</key>
 		<dict>
 			<key>xpos</key>
-			<real>30.0</real>
+			<real>30</real>
 			<key>ypos</key>
-			<real>440.0</real>
+			<real>440</real>
 		</dict>
 		<key>6FF57FBD-470F-4C8C-93CD-4FB5918A819C</key>
 		<dict>
 			<key>xpos</key>
-			<real>30.0</real>
+			<real>30</real>
 			<key>ypos</key>
-			<real>750.0</real>
+			<real>750</real>
 		</dict>
 		<key>8B725920-50E9-4BCA-AF7E-6619B8586CFE</key>
 		<dict>
 			<key>xpos</key>
-			<real>30.0</real>
+			<real>30</real>
 			<key>ypos</key>
-			<real>615.0</real>
+			<real>615</real>
 		</dict>
 		<key>9D541CCC-6DE3-4537-91EE-07ADD3383EED</key>
 		<dict>
 			<key>xpos</key>
-			<real>190.0</real>
+			<real>190</real>
 			<key>ypos</key>
-			<real>335.0</real>
+			<real>335</real>
 		</dict>
 		<key>A5073D1D-5C12-4428-9BAF-C908DF04590F</key>
 		<dict>
 			<key>xpos</key>
-			<real>190.0</real>
+			<real>190</real>
 			<key>ypos</key>
-			<real>470.0</real>
+			<real>470</real>
 		</dict>
 		<key>BECF30B6-E079-4675-9B79-0AFA800E6A50</key>
 		<dict>
 			<key>xpos</key>
-			<real>30.0</real>
+			<real>30</real>
 			<key>ypos</key>
-			<real>305.0</real>
+			<real>305</real>
 		</dict>
 		<key>BF3374E8-EB72-4ABE-A64E-520C1D3E818D</key>
 		<dict>
 			<key>xpos</key>
-			<real>1095.0</real>
+			<real>1095</real>
 			<key>ypos</key>
-			<real>255.0</real>
+			<real>255</real>
 		</dict>
 		<key>ECB5275B-263D-4678-9344-44E90A98B8BD</key>
 		<dict>
 			<key>note</key>
 			<string>Convert CSV to Excel</string>
 			<key>xpos</key>
-			<real>325.0</real>
+			<real>325</real>
 			<key>ypos</key>
-			<real>670.0</real>
+			<real>670</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -861,22 +862,60 @@ https://github.com/cage1016/alfred-xlsx2csv</string>
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>,</string>
+				<string>auto</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Auto (detect CSV, export ,)</string>
+						<string>auto</string>
+					</array>
+					<array>
+						<string>Comma (,)</string>
+						<string>,</string>
+					</array>
+					<array>
+						<string>Semicolon (;)</string>
+						<string>;</string>
+					</array>
+					<array>
+						<string>Tab (\t)</string>
+						<string>\t</string>
+					</array>
+					<array>
+						<string>Custom (use field below)</string>
+						<string>custom</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>Choose Auto (auto-detects , / ; / Tab when reading CSV; exports , from Excel), a preset delimiter, or Custom to use the field below.</string>
+			<key>label</key>
+			<string>Delimiter</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>DELIMITER</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
 				<key>placeholder</key>
-				<string>, or ; or tab</string>
+				<string>|</string>
 				<key>required</key>
 				<false/>
 				<key>trim</key>
 				<false/>
 			</dict>
 			<key>description</key>
-			<string>Delimiter between fields. Supports , (comma), ; (semicolon), or tab / \t.</string>
+			<string>Used only when Delimiter is set to Custom (e.g., |).</string>
 			<key>label</key>
-			<string>Delimiter</string>
+			<string>Custom Delimiter</string>
 			<key>type</key>
 			<string>textfield</string>
 			<key>variable</key>
-			<string>DELIMITER</string>
+			<string>CUSTOM_DELIMITER</string>
 		</dict>
 		<dict>
 			<key>config</key>

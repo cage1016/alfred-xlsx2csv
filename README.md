@@ -36,7 +36,8 @@ Search File Action via `csv` / `excel` keyword
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `DELIMITER` | `,` | Field delimiter for CSV export/import. Supports `,` (comma), `;` (semicolon), and `tab` / `\t` (Tab). |
+| `DELIMITER` | `auto` | Dropdown: `Auto` (auto-detects `,` / `;` / Tab on CSV → Excel; exports `,` from Excel), `Comma (,)`, `Semicolon (;)`, `Tab (\t)`, or `Custom`. |
+| `CUSTOM_DELIMITER` | *(empty)* | Custom single-character delimiter (e.g., `|`), used only when `DELIMITER` is set to `Custom`. |
 | `GRIDCRAFT_CLI` | *(auto)* | Optional explicit path to `gridcraft-cli`. |
 
 ## Features
