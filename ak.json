@@ -9,7 +9,7 @@
         "bundle_id": "com.kaichu.xlsx2csv",
         "created_by": "",
         "web_address": "https://github.com/cage1016/alfred-xlsx2csv",
-        "version": "0.1.0"
+        "version": "0.0.0-dev"
     },
     "update": {
         "github_repo": "https://github.com/cage1016/alfred-xlsx2csv"
